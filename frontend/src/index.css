@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #faf9f7;
+  --color-text: #1a1a1a;
+  --color-text-secondary: #666666;
+  --color-border: #e8e4dc;
+  --color-accent: #c9a87c;
+}
+
+.dark {
+  --color-bg: #1a1a1a;
+  --color-text: #f5f3ef;
+  --color-text-secondary: #a4a4a4;
+  --color-border: #3f3b38;
+  --color-accent: #c9a87c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 学术风格的选中效果 */
+::selection {
+  background-color: rgba(201, 168, 124, 0.3);
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
+}
+
+/* 代码块样式 */
+pre, code {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+}
+
+/* 学术引用样式 */
+blockquote {
+  border-left: 3px solid var(--color-accent);
+  padding-left: 1rem;
+  margin-left: 0;
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
+/* 按钮基础样式 */
+.btn-primary {
+  @apply px-4 py-2 bg-ink-900 dark:bg-paper-100 text-paper-50 dark:text-ink-900
+         font-medium rounded-subtle transition-all duration-200
+         hover:shadow-paper-hover active:scale-[0.98];
+}
+
+.btn-secondary {
+  @apply px-4 py-2 border border-ink-200 dark:border-ink-700
+         text-ink-700 dark:text-paper-200 font-medium rounded-subtle
+         transition-all duration-200 hover:bg-ink-50 dark:hover:bg-ink-800;
+}
+
+/* 卡片样式 */
+.card {
+  @apply bg-white dark:bg-ink-800 rounded-subtle shadow-paper
+         border border-paper-200 dark:border-ink-700
+         transition-shadow duration-200 hover:shadow-paper-hover;
+}
+
+/* 输入框样式 */
+.input {
+  @apply w-full px-3 py-2 bg-white dark:bg-ink-800
+         border border-paper-300 dark:border-ink-600 rounded-subtle
+         text-ink-900 dark:text-paper-100 placeholder-ink-400
+         focus:outline-none focus:border-accent-warm focus:ring-1 focus:ring-accent-warm
+         transition-colors duration-200;
+}
+
+/* 标签样式 */
+.tag {
+  @apply inline-flex items-center px-2 py-0.5 text-xs font-medium
+         bg-paper-100 dark:bg-ink-700 text-ink-600 dark:text-paper-300
+         rounded-subtle;
+}
+
+/* 动画 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+}

@@ -1,0 +1,11 @@
+{
+  "name": "paperlens",
+  "version": "1.0.0",
+  "description": "PaperLens - 论文智能解读平台",
+  "main": "functions/api/analyze.js",
+  "scripts": {
+    "dev": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "preview": "cd frontend && npm run preview"
+  }
+}
